@@ -27,7 +27,9 @@ as squish-invaders. A preview at / alone will not verify project-path navigation
 ## Maintenance
 
 - Keep five languages, localized game logos and policy anchors aligned.
-- Add a verified Google Play link and update release status when the game launches.
+- Google Play listing: https://play.google.com/store/apps/details?id=com.cuboworld.squishinvaders
+- The five official, unmodified Google Play badges are served locally. See the
+  [Google Play badge resources](https://play.google.com/intl/en_us/badges/).
 - Keep policies aligned with actual shipped functionality. The current game is free,
   uses optional rewarded ads, and supports optional Google linking and Firebase saves.
   Do not publish internal-test roadmaps or unverified recovery promises as user terms.

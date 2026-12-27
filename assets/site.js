@@ -16,11 +16,11 @@
       supportNav: "Support",
       privacyNav: "Privacy",
       termsNav: "Terms",
-      status: "ANDROID · IN DEVELOPMENT",
+      status: "ANDROID · OUT NOW",
       headline1: "A little thimble.",
       headline2: "A big adventure.",
       heroDescription: "Tap the invaders. Time your counterattack. Defend a tiny world with your fingertips.",
-      meetButton: "Meet Squish Invaders",
+      meetButton: "About the game",
       caption: "A tiny world, made to play.",
       gameEyebrow: "MEET THE GAME",
       gameHeading1: "Incoming invaders.",
@@ -32,8 +32,8 @@
       growBody: "Explore thimbles with different elements and build up your equipment as you play.",
       challengeTitle: "Meet your next challenge",
       challengeBody: "Face distinctive enemies and bosses, and put your timing to the test.",
-      releaseNote: "Preparing for Google Play. The download link will appear here when available.",
-      releaseStatus: "COMING SOON",
+      releaseNote: "Free to play with optional rewarded ads.",
+      downloadAlt: "Get Squish Invaders on Google Play",
       supportHeading1: "A question?",
       supportHeading2: "We're here.",
       supportDescription: "Game feedback, a bug report, or a privacy question — get in touch with cuboWorld.",
@@ -69,7 +69,7 @@
       supportNav: "お問い合わせ",
       privacyNav: "プライバシーポリシー",
       termsNav: "利用規約",
-      status: "ANDROID · リリース準備中",
+      status: "ANDROID · 配信中",
       headline1: "小さな指ぬきで、",
       headline2: "大きな一撃。",
       heroDescription: "侵入者をタップして、タイミングよく反撃！ 小さな世界を、その指で守ろう。",
@@ -85,8 +85,8 @@
       growBody: "さまざまな属性の指ぬきを集めて、プレイしながら装備を強化しよう。",
       challengeTitle: "次の相手は誰？",
       challengeBody: "それぞれ違う技を持つ敵やボスに挑み、反撃のタイミングを見極めよう。",
-      releaseNote: "Google Playでのリリースを準備中です。配信開始後、こちらにダウンロードリンクを掲載します。",
-      releaseStatus: "リリース準備中",
+      releaseNote: "基本プレイ無料。任意で報酬付き広告を視聴できます。",
+      downloadAlt: "ぷにっとディフェンスを Google Play でダウンロード",
       supportHeading1: "ご質問は",
       supportHeading2: "ありますか？",
       supportDescription: "ゲームへのご意見、不具合のご報告、プライバシーに関するご質問は、cuboWorldへお寄せください。",
@@ -122,7 +122,7 @@
       supportNav: "联系我们",
       privacyNav: "隐私政策",
       termsNav: "服务条款",
-      status: "ANDROID · 即将上线",
+      status: "ANDROID · 正式上线",
       headline1: "小小顶针，",
       headline2: "有力一击。",
       heroDescription: "点击入侵者，抓准时机反击。这个小小世界，等你用指尖守护。",
@@ -138,8 +138,8 @@
       growBody: "收集不同属性的顶针，在游玩过程中逐步强化装备。",
       challengeTitle: "下一个对手会是谁？",
       challengeBody: "迎战招式各异的敌人和首领，试试你能否抓准反击的时机。",
-      releaseNote: "游戏正在准备上架 Google Play。上线后，你可以在这里找到下载链接。",
-      releaseStatus: "即将上线",
+      releaseNote: "免费游玩，可选择观看广告获取奖励。",
+      downloadAlt: "在 Google Play 下载游戏",
       supportHeading1: "有问题？",
       supportHeading2: "欢迎联系我们。",
       supportDescription: "如果你想提供游戏反馈、报告故障或咨询隐私问题，欢迎联系 cuboWorld。",
@@ -175,7 +175,7 @@
       supportNav: "聯絡我們",
       privacyNav: "隱私權政策",
       termsNav: "服務條款",
-      status: "ANDROID · 即將推出",
+      status: "ANDROID · 正式推出",
       headline1: "小小頂針，",
       headline2: "有力一擊。",
       heroDescription: "點擊入侵者，抓準時機反擊。這個小小世界，等你用指尖守護。",
@@ -191,8 +191,8 @@
       growBody: "收集不同屬性的頂針，在遊玩過程中逐步強化裝備。",
       challengeTitle: "下一個對手會是誰？",
       challengeBody: "迎戰招式各異的敵人和頭目，試試你能否抓準反擊的時機。",
-      releaseNote: "遊戲正在準備於 Google Play 上架。推出後，你可以在這裡找到下載連結。",
-      releaseStatus: "即將推出",
+      releaseNote: "免費遊玩，可選擇觀看廣告獲得獎勵。",
+      downloadAlt: "在 Google Play 下載遊戲",
       supportHeading1: "有問題嗎？",
       supportHeading2: "歡迎聯絡我們。",
       supportDescription: "如果你想提供遊戲意見、回報錯誤或詢問隱私權相關問題，歡迎聯絡 cuboWorld。",
@@ -214,6 +214,7 @@
     },
   };
 
+  const badgeLocales = { ko: 'ko', en: 'en', ja: 'ja', 'zh-Hans': 'zh-cn', 'zh-Hant': 'zh-tw' };
   const localeSelect = document.querySelector('.language-select');
   const elements = Array.from(document.querySelectorAll('[data-i18n]'));
   const logo = document.querySelector('.game-logo');
@@ -233,6 +234,9 @@
       else element.textContent = text;
     }
 
+    for (const badge of document.querySelectorAll('.play-badge img')) {
+      badge.src = `/squish-invaders/assets/google-play-${badgeLocales[language]}.png`;
+    }
     const logoFile = language === 'en' ? 'game-logo.png' : `game-logo-${language}.png`;
     logo.src = `/squish-invaders/assets/${logoFile}`;
     logo.width = language === 'ko' ? 1773 : 1774;
